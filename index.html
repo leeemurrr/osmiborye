@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#075fa6">
+  <meta name="description" content="Осьмиборье — мотивационная программа Аторис Плюс. Вместе на одной волне.">
+  <title>Осьмиборье — на одной волне</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./vendor/xlsx.full.min.js" defer></script>
+  <script src="./data.js" defer></script>
+  <script src="./mascot.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#district">К моей команде</a>
+  <header class="site-header wrap">
+    <a class="brand" href="#" aria-label="Осьмиборье, на главную">Осьмиборье</a>
+    <nav aria-label="Основная навигация"><a href="#district">Моя команда</a><a href="#leaderboard">Рейтинг</a><a href="#activity">Активности</a><a href="#rules">Правила</a></nav>
+    <button class="button button-outline header-district" data-action="district"><span data-district-name>Выбрать брик</span><span class="chevron" aria-hidden="true"></span></button>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="wave-line" aria-hidden="true">≈</span> Вместе на одной волне</p>
+        <h1 id="hero-title">Осьмиборье</h1>
+        <img class="hero-logo" src="./assets/atoris-plus-logo.jpg" alt="Аторис Плюс" width="568" height="63">
+        <p class="hero-description">Растим результаты, открываем новые возможности и собираем награды. Встречайте «Осьмиборье» — программу, в которой важен вклад каждого.</p>
+        <div class="hero-actions"><button class="button button-orange" data-action="district">Найти свою команду</button><a class="text-link" href="#rules">Как всё устроено <span class="play-icon" aria-hidden="true">▷</span></a></div>
+      </div>
+      <div class="hero-art">
+        <img class="hero-octopus" src="./assets/brand-octopus.jpg" alt="Фирменный оранжевый осьминог в жёлтых очках на сине-бирюзовом фоне" width="1191" height="1191" fetchpriority="high">
+        <div class="floating-note note-top"><span class="note-wave" aria-hidden="true">≈</span><span>Подхватим идеи.<br><strong>Умножим результат.</strong></span></div>
+        <div class="floating-note note-bottom"><span class="note-circles" aria-hidden="true"><i></i><i></i><i></i></span><span>У каждого — свой ход.<br><strong>Победа — общая.</strong></span></div>
+      </div>
+    </section>
+
+    <div class="wrap data-notice"><p id="data-status" role="status" aria-live="polite">Загружаем результаты…</p><button id="retry-data" class="text-link" data-action="retry" hidden>Повторить загрузку</button></div>
+    <div id="season-wait" class="wrap season-wait" hidden><h2>Скоро на одной волне</h2><p>Командный сезон стартует в феврале. Активности будут открываться с началом каждого месяца.</p></div>
+    <div id="program-results" hidden>
+    <section id="district" class="team-section wrap section-anchor" aria-label="Результаты брика">
+      <div class="period-control"><label for="month">Период</label><div class="select-wrap"><select id="month" aria-label="Месяц результатов"></select><span class="chevron" aria-hidden="true"></span></div></div>
+      <div class="dashboard-grid">
+        <article class="team-card" aria-labelledby="team-name">
+          <div class="card-topline"><h2 id="team-name">Брик 1</h2><button class="subtle-button" data-action="district">Сменить брик <span class="chevron" aria-hidden="true"></span></button></div>
+          <div class="team-card-content">
+            <div class="mascot-stage"><div id="team-octopus" class="team-octopus"></div><p id="mascot-phrase" class="mascot-phrase" hidden></p><div class="mascot-controls"><button class="mascot-customize" data-action="mascot">Выбрать осьминожку</button><button class="mascot-customize" data-action="color">Цвет</button></div></div>
+            <div class="team-detail">
+              <div class="place-heading"><div class="team-position"><strong id="team-rank">—</strong><span>место<br><small id="team-count">из 60 бриков</small></span></div><div id="rank-change" class="rank-change"></div></div>
+              <div class="team-total"><strong id="team-score">0</strong><span><span id="team-score-unit">баллов</span><br>за всю программу</span></div>
+              <p id="team-asof" class="team-asof"></p>
+              <div class="monthly-heading"><span id="breakdown-period">За июль</span><strong id="monthly-gain">+0 баллов</strong></div>
+              <div id="score-breakdown" class="score-breakdown"></div>
+            </div>
+          </div>
+          <div class="artifact-bar"><div class="artifact-heading"><span>Гардероб осьминожки</span><small>Нажмите, чтобы надеть или снять</small></div><div id="artifact-buttons" class="artifact-buttons"></div><button class="artifact-info" data-action="artifacts" aria-label="Гардероб и фразы осьминожки">?</button></div>
+        </article>
+        <article id="leaderboard" class="leaderboard-card section-anchor" aria-labelledby="ranking-title">
+          <div class="leaderboard-heading"><h2 id="ranking-title">Турнирная таблица</h2><span class="trophy-icon" aria-hidden="true">♛</span></div>
+          <div class="ranking-tabs" role="tablist" aria-label="Показатель рейтинга"><button role="tab" id="tab-total" aria-selected="true" aria-controls="ranking-list" data-metric="total" tabindex="0">Общий зачёт</button><button role="tab" id="tab-mdlp" aria-selected="false" aria-controls="ranking-list" data-metric="mdlp" tabindex="-1">Продажи</button><button role="tab" id="tab-ms" aria-selected="false" aria-controls="ranking-list" data-metric="ms" tabindex="-1">Доля рынка</button></div>
+          <div class="rank-table-heading"><span>Место / команда</span><span>Баллы</span></div><div id="ranking-list" role="tabpanel" aria-labelledby="tab-total" tabindex="0"></div>
+          <button id="show-ranking" class="full-ranking">Все 60 бриков <span aria-hidden="true">+</span></button><p id="ranking-footnote" class="ranking-footnote"></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="activity" class="activity-section wrap section-anchor" aria-labelledby="activity-title">
+      <div class="section-heading"><h2 id="activity-title">Есть идея?<br><span>Подключай команду.</span></h2><p class="section-description">Каждый месяц — новый повод объединиться.<br>Участвуйте всей командой и пополняйте<br>общую копилку баллов.</p></div>
+      <div class="activity-card">
+        <div id="activity-art" class="activity-illustration" aria-hidden="true"></div>
+        <div class="activity-content"><div class="activity-meta"><span id="activity-category" class="tag">Экоинициатива</span><span id="activity-month" class="activity-month">Июль</span></div><h3 id="activity-name">День без одноразового</h3><p id="activity-description"></p><div class="activity-reward"><span class="reward-number">+10</span><span><strong>баллов за участника</strong><small>в общую копилку брика</small></span></div><div class="activity-actions"><button class="button button-blue" data-action="activity">Как принять участие <span aria-hidden="true">+</span></button><button class="text-link" data-action="gallery">Материалы активности</button></div></div>
+      </div>
+      <div class="albums-heading"><h3>Как это было</h3><span>Фото, видео и идеи наших команд</span></div>
+      <div id="activity-albums" class="activity-albums"></div>
+    </section>
+
+    </div>
+    <section id="rules" class="rules-section section-anchor" aria-label="Правила начисления баллов"><div class="wrap"><div class="rules-grid">
+      <article class="rule-card" tabindex="0"><div class="rule-icon" aria-hidden="true">↗</div><h3>Продажи</h3><div class="rule-amount">700 <small>баллов в месяц</small></div><span class="pool-label">Общий фонд на все брики</span><p>Уходимость MDLP делится на количество ставок в брике. Выше место в рейтинге — больше доля общего фонда.</p></article>
+      <article class="rule-card" tabindex="0"><div class="rule-icon" aria-hidden="true">◔</div><h3>Доля рынка</h3><div class="rule-amount">200 <small>баллов в месяц</small></div><span class="pool-label">Общий фонд на все брики</span><p>Доля Аторис Плюс на рынке ATV + EZE по данным IQVIA. Баллы общего фонда распределяются между бриками.</p></article>
+      <article class="rule-card" tabindex="0"><div class="rule-icon" aria-hidden="true">✓</div><h3>Тестирование</h3><div class="rule-amount">100 <small>баллов в месяц</small></div><span class="pool-label">Ежемесячная проверка знаний</span><p>Проходите тестирование и пополняйте командный результат. Условия начисления баллов сообщат организаторы.</p></article>
+      <article class="rule-card" tabindex="0"><div class="rule-icon" aria-hidden="true">◎</div><h3>Активности</h3><div class="rule-amount">+10 <small>баллов за участника</small></div><span class="pool-label">Каждый сотрудник добавляет баллы</span><p>Включайтесь в активность месяца. Чем больше коллег участвует, тем больше получает ваша команда.</p></article>
+    </div></div></section>
+    <section class="prize-section wrap" aria-labelledby="prize-title"><div class="prize-art"><img src="./assets/characters/plus.jpg" alt="Фирменный осьминог с жёлтыми плюсами" width="1254" height="1254" loading="lazy"></div><div class="prize-copy"><p class="eyebrow">В финале — время выдохнуть</p><h2 id="prize-title">Поработали щупальцами.<br><span>Теперь — отдыхать.</span></h2><p>Приз программы — массажёр для шеи. Его маленькие «лапки» напоминают нашего осьминожку: пока команда набирает баллы, он уже тренируется обнимать победителей.</p><span class="prize-caption">Массажёр для шеи · подробности награждения сообщат организаторы</span></div></section>
+  </main>
+  <footer class="site-footer"><div class="footer-main wrap"><div class="footer-octopus"><img src="./assets/characters/hello.jpg" alt="Фирменный осьминог программы" width="1254" height="1254" loading="lazy"></div><div class="footer-branding"><a class="footer-title" href="#">Осьмиборье</a><img src="./assets/atoris-plus-logo.jpg" alt="Аторис Плюс" width="568" height="63" loading="lazy"></div></div><div class="footer-bottom wrap"><span>Внутренняя мотивационная программа</span><span class="author-credit">Автор программы — Романова В. Д.</span><button class="text-link" data-action="about">О программе</button></div></footer>
+  <dialog id="main-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><h2 id="dialog-title"></h2><button class="dialog-close" aria-label="Закрыть окно">×</button></div><div id="dialog-body"></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
